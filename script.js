@@ -1,32 +1,50 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const loginForm = document.getElementById('login-form');
-    
-    loginForm.addEventListener('submit', (e) => {
-        e.preventDefault(); 
-        
-        const username = document.getElementById('username').value;
-        const password = document.getElementById('password').value;
+  const loginForm = document.getElementById('login-form');
+  const greetingEl = document.getElementById('ai-greeting');
+  const passwordInput = document.getElementById('password');
+  const feedbackEl = document.getElementById('password-feedback');
+  const usernameInput = document.getElementById('username');
 
-        if (username && password) {
-            alert('Login successful!'); 
-            // Here you would typically send data to a server for authentication.
-            console.log(`Username: ${username}, Password: ${password}`);
-        } else {
-            alert('Please enter both username and password.');
-        }
-    });
+  // ✅ AI Greeting based on time of day
+  function aiGreeting() {
+    const hour = new Date().getHours();
+    if (hour < 12) {
+      greetingEl.textContent = "🌅 Good Morning! Ready to start your day?";
+    } else if (hour < 18) {
+      greetingEl.textContent = "☀️ Good Afternoon! Keep going strong.";
+    } else {
+      greetingEl.textContent = "🌙 Good Evening! Let's wrap up the day.";
+    }
+  }
+  aiGreeting();
 
-    // You could add similar listeners for the social login buttons
-    const googleBtn = document.querySelector('.google-btn');
-    const facebookBtn = document.querySelector('.facebook-btn');
+  // ✅ Password Strength Feedback
+  passwordInput.addEventListener("input", () => {
+    const value = passwordInput.value;
 
-    googleBtn.addEventListener('click', () => {
-        alert('Redirecting to Google for sign-up...');
-        // Add your Google Sign-In logic here
-    });
+    if (value.length < 6) {
+      feedbackEl.textContent = "⚠️ Too short. Try at least 6 characters.";
+      feedbackEl.style.color = "orange";
+    } else if (!/[A-Z]/.test(value) || !/[0-9]/.test(value)) {
+      feedbackEl.textContent = "ℹ️ Add numbers & uppercase letters for strength.";
+      feedbackEl.style.color = "yellow";
+    } else {
+      feedbackEl.textContent = "✅ Strong password!";
+      feedbackEl.style.color = "lightgreen";
+    }
+  });
 
-    facebookBtn.addEventListener('click', () => {
-        alert('Redirecting to Facebook for sign-up...');
-        // Add your Facebook Sign-In logic here
-    });
+  // ✅ Form submit logic
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = usernameInput.value;
+    const password = passwordInput.value;
+
+    if (username && password) {
+      alert('Login successful!');
+      console.log(`Username: ${username}, Password: ${password}`);
+    } else {
+      alert('Please enter both username and password.');
+    }
+  });
 });
